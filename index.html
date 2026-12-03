@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathaniel Aroke — Backend & Automation Engineer</title>
+  <style>
+    :root {
+      --bg-outer: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f1f5f9 45%, #e2e8f0 100%);
+      color: var(--navy);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 2.5rem 1.25rem;
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 14px;
+      border-top: 6px solid var(--navy);
+      box-shadow:
+        0 20px 45px -15px rgba(15, 23, 42, 0.12),
+        0 0 1px 1px rgba(15, 23, 42, 0.05);
+      padding: 2.75rem 3rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .identity h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .identity .role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    .identity .location {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .contact {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--slate);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .contact a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .contact a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 1.5rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .summary {
+      font-size: 0.93rem;
+      color: var(--slate);
+    }
+
+    /* Projects */
+    .entry {
+      margin-bottom: 1.15rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .entry-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .entry-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .entry-sub {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    li strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .skill-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .skill-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .skill-items {
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .edu-row strong {
+      color: var(--navy);
+    }
+
+    .edu-row span {
+      color: var(--slate);
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 1.75rem 1.35rem;
+      }
+      .contact {
+        text-align: left;
+      }
+    }
+
+    /* Clean 1-Page Print Layout */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        border-top: 4px solid var(--navy);
+        padding: 0.35in 0.45in;
+        max-width: 100%;
+      }
+      section {
+        margin-bottom: 0.95rem;
+      }
+      .entry {
+        margin-bottom: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a href="https://github.com/dakilla-ctrl" target="_blank" rel="noopener" class="btn" style="background:#334155;">GitHub Profile</a>
+    <button class="btn" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="identity">
+        <h1>Nathaniel Aroke</h1>
+        <div class="role">Backend &amp; Automation Engineer</div>
+        <div class="location">Lagos, Nigeria — WAT (GMT+1) • Open to Global Remote</div>
+      </div>
+      <div class="contact">
+        <a href="mailto:arokenathan@gmail.com">arokenathan@gmail.com</a>
+        <span>+234 703 121 1293</span>
+        <a href="https://github.com/dakilla-ctrl" target="_blank" rel="noopener">github.com/dakilla-ctrl</a>
+        <a href="https://linkedin.com/in/nathaniel-aroke" target="_blank" rel="noopener">linkedin.com/in/nathaniel-aroke</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Backend &amp; Automation Engineer with hands-on experience building end-to-end Python applications, Node.js/Express REST APIs, relational SQLite schemas, and Playwright browser automation pipelines. Proven track record of enforcing data integrity, writing idempotent scripts, and leading collaborative Git/GitHub Pull Request workflows across remote engineering teams. Seeking remote Backend Developer, QA Automation / SDET, or Data Operations roles.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Task Manager REST API &amp; Team Workflow Architecture (BT-BD-Nov26-Grp5)</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">Project Lead &amp; Backend Developer — Node.js, Express.js, Postman, Git/GitHub</div>
+        <ul>
+          <li><strong>Architected a 7-route Express.js CRUD API</strong> (<code>/tasks</code> endpoints, status filtering, and health checks) with <code>express.json()</code> middleware, explicit HTTP status handling (200, 201, 400, 404), and partial <code>PUT</code> payload updates.</li>
+          <li><strong>Resolved route-precedence collisions</strong> by ordering static filter endpoints (<code>/tasks/completed</code>) ahead of dynamic parameter routes (<code>/tasks/:id</code>) and enforcing strict payload validation.</li>
+          <li><strong>Led a 15+ member remote engineering team</strong> through a protected-main Git branching workflow, reviewing and merging 12+ Pull Requests across modular <code>/routes</code>, <code>/postman</code>, and <code>/docs</code> directories.</li>
+          <li><strong>Published public Postman documentation</strong> with 12 saved request/response examples covering success paths and edge-case error responses.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Job Application Tracker &amp; Analyzer</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">Personal Project — Python, Playwright, SQLite, SQL</div>
+        <ul>
+          <li><strong>Built an end-to-end scraper</strong> that navigates job listings with Playwright, extracts structured fields (title, company, location) using scoped DOM locators, and writes records into a normalized SQLite database.</li>
+          <li><strong>Designed the relational database schema from scratch</strong> with primary keys, <code>NOT NULL</code> constraints, and a composite <code>UNIQUE(title, company)</code> constraint to guarantee data integrity.</li>
+          <li><strong>Eliminated duplicate-insert anomalies</strong> using <code>INSERT OR IGNORE</code> conflict handling and parameterized (<code>?</code>) queries throughout to prevent SQL injection and ensure idempotent re-runs.</li>
+          <li><strong>Managed browser process lifecycles</strong> with structured startup/teardown hooks to prevent orphaned processes and memory leaks.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Memoware — Text Memorization Tool</span>
+          <span class="entry-date">2024</span>
+        </div>
+        <div class="entry-sub">Personal Project — Python, Tkinter, OOP</div>
+        <ul>
+          <li><strong>Built a desktop GUI application</strong> that generates randomized word-omission exercises with scaling difficulty levels, real-time answer scoring, and standalone Windows executable packaging.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-title">Lock-in Time &amp; PDF Extractor Utilities</span>
+          <span class="entry-date">2023 – 2024</span>
+        </div>
+        <div class="entry-sub">Personal Projects — Python, PyQt5, PyPDF2, Desktop Systems</div>
+        <ul>
+          <li><strong>Engineered standalone desktop utilities</strong> for real-time active window telemetry/usage reporting and phrase-based PDF content extraction packaged as Windows executables.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <div class="skill-label">Languages &amp; Databases</div>
+          <div class="skill-items">Python, JavaScript (ES6+), SQL (SQLite), HTML5, CSS3</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-label">Backend &amp; APIs</div>
+          <div class="skill-items">Node.js, Express.js, RESTful API Design, Postman, JSON</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-label">Automation &amp; Tooling</div>
+          <div class="skill-items">Playwright, Git, GitHub (Branching &amp; PR Reviews), PyQt5, Tkinter</div>
+        </div>
+        <div class="skill-box">
+          <div class="skill-label">Engineering Practices</div>
+          <div class="skill-items">Relational Schema Design, Data Integrity Constraints, Parameterized Queries, Idempotent Scripting</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Training</h2>
+      <div class="edu-row">
+        <div><strong>B.Sc. Quantity Surveying</strong> — <span>University of Ilorin, Ilorin, KW</span></div>
+        <span class="entry-date">Feb 2022</span>
+      </div>
+      <div class="edu-row">
+        <div><strong>Python Programming Training</strong> — <span>Limitless Integrated Services, Ilorin, KW</span></div>
+        <span class="entry-date">Dec 2022 – Feb 2023</span>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
